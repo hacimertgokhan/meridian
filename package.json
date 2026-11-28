@@ -1,0 +1,26 @@
+{
+  "name": "seyir-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:engine": "cargo build --release --manifest-path engine/Cargo.toml",
+    "build:sdk": "npm run build -w seyir",
+    "build": "npm run build:engine && npm run build:sdk",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:engine": "cargo test --manifest-path engine/Cargo.toml",
+    "windows": "tsx examples/windows.ts",
+    "pick": "tsx examples/pick.ts",
+    "example:google": "tsx examples/google-search.ts",
+    "example:edge-login": "tsx examples/edge-google-login.ts",
+    "transfer": "tsx examples/google-session-transfer.ts",
+    "cdp-smoke": "tsx examples/cdp-smoke.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "seyir": ["./packages/seyir/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true
+  },
+  "include": ["examples", "packages/seyir/src"]
+}

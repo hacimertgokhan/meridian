@@ -1,0 +1,6 @@
+/engine/target
+node_modules/
+dist/
+/packages/seyir/bin/
+*.png
+.env
