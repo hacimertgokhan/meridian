@@ -7,6 +7,14 @@
 Drive Chrome and Edge the way a person does: by looking at the screen and using the real mouse and keyboard.
 No DOM, no WebDriver, no DevTools protocol required.
 
+<p>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+<img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-0078D6.svg">
+<img alt="Engine: Rust" src="https://img.shields.io/badge/engine-Rust-b7410e.svg">
+<img alt="SDK: TypeScript" src="https://img.shields.io/badge/SDK-TypeScript-3178c6.svg">
+<img alt="Version" src="https://img.shields.io/badge/version-0.1.0-informational.svg">
+</p>
+
 [Documentation](docs/README.md) · [Getting Started](docs/getting-started.md) · [API Reference](docs/api-reference.md) · [Architecture](docs/architecture.md)
 
 </div>
