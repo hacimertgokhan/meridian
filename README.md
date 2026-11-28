@@ -1,67 +1,120 @@
-# Seyir
+<div align="center">
 
-Gerçek tarayıcıları **ekrandan** yöneten otomasyon motoru. Playwright, WebDriver ya da DevTools yok; DOM'a hiç dokunmaz.
-Açık olan Chrome / Edge / Firefox pencerelerini bulur, görüntüsünü alır, OCR ile yazıları ve koordinatlarını çıkarır,
-gerçek fare/klavye olaylarıyla işlem yapar. Rust ile yazıldı, şu an Windows'a özel.
+# Merhan
 
-## Nasıl çalışır
+**Screen-native browser automation for the real desktop.**
 
-| Katman | Dosya | Teknik |
-|---|---|---|
-| Pencere bulma | `src/window.rs` | `EnumWindows` + süreç adı (chrome.exe, msedge.exe…) |
-| Görüntü | `src/capture.rs` | `PrintWindow(PW_RENDERFULLCONTENT)` — pencere arkada kalsa da okunur |
-| Okuma | `src/ocr.rs` | Windows'un yerleşik OCR'ı (`Windows.Media.Ocr`), Türkçe destekli |
-| Arama | `src/find.rs` | Kelime/ifade eşleme, Türkçe karakter ve büyük-küçük harf toleransı |
-| Girdi | `src/input.rs` | `SendInput` — yumuşak fare hareketi, Unicode yazma, kısayollar |
-| İşaret | `src/highlight.rs` | Çalışılan pencerenin çevresinde parlayan çerçeve + hafif renk tonu |
-| Stepper | `src/stepper.rs` | `.seyir` senaryolarını adım adım çalıştırır |
+Drive Chrome and Edge the way a person does: by looking at the screen and using the real mouse and keyboard.
+No DOM, no WebDriver, no DevTools protocol required.
 
-Parlama renkleri: **camgöbeği** çalışıyor · **sarı** adım bekliyor (`--step`) · **yeşil** bitti · **kırmızı** hata.
+[Documentation](docs/README.md) · [Getting Started](docs/getting-started.md) · [API Reference](docs/api-reference.md) · [Architecture](docs/architecture.md)
 
-## Kurulum
+</div>
+
+---
+
+## Why Merhan
+
+Conventional automation frameworks depend on the page's DOM, which makes them fragile against shadow roots, canvas apps,
+anti-automation scripts and frequent front-end changes. Merhan works at the level the user does:
+
+- **Observes** a browser window through a window-level capture (works even when the window is behind others).
+- **Reads** the screen with the operating system's built-in OCR and returns text with pixel coordinates.
+- **Acts** through genuine OS input events: smooth mouse movement, Unicode typing and keyboard shortcuts.
+- **Shows its work** with a glowing frame around the window under control, so operators always know what is automated.
+
+## Features
+
+| Capability | Description |
+|---|---|
+| Window discovery | Finds open Chrome / Edge / Firefox windows and locks onto one by persistent id, process or title |
+| Window picker | Let the operator choose the target window by clicking it |
+| OCR search | Locate text, wait for text, click text, with tolerance for case and Turkish characters |
+| Real input | `SendInput`-based mouse, keyboard and scrolling |
+| Flows | Declarative step-by-step runner with reporting and an interactive `--step` mode |
+| Visual status | Cyan = running, yellow = waiting, green = done, red = failed |
+| TypeScript SDK | Typed, promise-based API on top of a Rust engine |
+| Optional CDP bridge | Launch a browser you own and move cookies/session state when needed |
+
+## Architecture at a glance
+
+```
+ TypeScript SDK  (packages/merhan)
+        |  JSON over stdin/stdout
+ Rust engine     (engine/)  ->  window · capture · ocr · find · input · highlight · session
+        |
+ Windows APIs    EnumWindows · PrintWindow · Windows.Media.Ocr · SendInput
+```
+
+Details in [docs/architecture.md](docs/architecture.md).
+
+## Quick start
+
+Requirements: Windows 10/11, Rust (stable), Node.js 20+.
 
 ```powershell
-cargo build --release
+git clone https://github.com/hacimertgokhan/seyir.git merhan
+cd merhan
+npm install
+npm run build
 ```
 
-## Komutlar
+```ts
+import { Merhan, flow, step } from 'merhan';
+
+await using merhan = await Merhan.launch();
+
+console.log('Click the browser window you want to automate…');
+const win = await merhan.pickWindow();
+
+await flow(win, 'Google search', [
+  step('Open Google', async (w) => {
+    await w.goto('https://www.google.com');
+    await w.waitForIdle();
+  }),
+  step('Search', async (w) => {
+    await w.type('merhan automation');
+    await w.press('Enter');
+  }),
+  step('Wait for results', (w) => w.waitForText('All', { timeout: 10_000 })),
+  step('Capture', (w) => w.screenshot({ path: 'result.png' })),
+]);
+```
+
+### Command line
 
 ```powershell
-seyir list                         # açık tarayıcı pencereleri
-seyir -w 1 highlight               # 1 numaralı pencereyi işaretle
-seyir -w chrome shot -o ekran.png  # ekran görüntüsü
-seyir -w chrome ocr --words        # tüm yazılar + koordinatlar
-seyir -w chrome find "Giriş"       # yazıyı bul
-seyir -w chrome click-text "Giriş" # bul ve tıkla
-seyir -w chrome goto https://example.com
-seyir run ornekler/google-arama.seyir --step
+merhan list                          # open browser windows
+merhan pick                          # choose a window with the mouse
+merhan highlight <window>            # mark a window
+merhan shot <window> -o screen.png   # screenshot
+merhan ocr <window> --words          # all text with coordinates
+merhan find <window> "Sign in"       # locate text
 ```
 
-`-w`: boş bırakılırsa en üstteki tarayıcı, sayı verilirse `list` sırası, metin verilirse başlıkta geçen ilk pencere.
-Numaralar pencere öne geldikçe değişir, kalıcı senaryolarda başlıkla seçmek daha güvenli.
+`<window>` is a window id or part of its title.
 
-## Senaryo dili (.seyir)
+## Repository layout
 
-```text
-use chrome                 # pencere seç
-goto https://site.com
-wait_idle                  # ekran durulana kadar bekle
-click "Giriş Yap"          # yazıya tıkla
-click 640 400              # pencereye göre koordinata tıkla
-dclick "Dosya" / rclick "Menü" 1
-type "merhaba"
-key ctrl+l / key enter
-scroll -3
-wait 500                   # ms
-wait_text "Hoş geldin" 10  # yazı görünene kadar bekle (sn)
-shot sonuc.png
+```
+engine/            Rust engine and CLI (merhan.exe)
+packages/merhan/   TypeScript SDK
+examples/          Runnable samples (npm run example:google, …)
+docs/              Documentation
 ```
 
-## Yol haritası
+## Platform support
 
-- Görsel şablon eşleme (ikon / buton görüntüsüyle bulma)
-- Bölge kısıtı: "şu yazının sağındaki kutu", "üst menüde"
-- Değişkenler, koşullar, döngüler
-- Senaryo kaydedici (kullanıcının tıklamalarını adıma dönüştürme)
-- Görsel stepper arayüzü
-- macOS / Linux desteği
+Windows only today. macOS and Linux backends are on the [roadmap](docs/roadmap.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please use the automation only on systems and accounts you are authorised to operate.
+
+## Author
+
+Created and maintained by **Hacı Mert Gökhan**.
+
+## License
+
+[MIT](LICENSE)

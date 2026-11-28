@@ -3,7 +3,7 @@
  * Google ek doğrulama isterse (2FA, CAPTCHA, "Bu siz misiniz?") durur ve elle
  * tamamlanmasını ister; bu kontrolleri aşmaya çalışmaz.
  */
-import { flow, step, type Window } from 'seyir';
+import { flow, step, type Window } from 'merhan';
 
 export type State = 'challenge' | 'error' | 'password' | 'email' | 'chooser' | 'signedIn';
 

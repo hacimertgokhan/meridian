@@ -1,7 +1,7 @@
 //! Pencere bulma ve pencereye kilitlenme.
 //!
 //! Her pencere, kapanana kadar degismeyen bir `id` (HWND) ile temsil edilir.
-//! Seyir bir kez secilen pencereye baglanir; liste sirasi degisse de hedef sabit kalir.
+//! Merhan bir kez secilen pencereye baglanir; liste sirasi degisse de hedef sabit kalir.
 
 use anyhow::Result;
 use windows::core::{BOOL, PWSTR};

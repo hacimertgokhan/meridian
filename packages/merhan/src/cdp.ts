@@ -1,4 +1,4 @@
-import { SeyirError } from './errors.js';
+import { MerhanError } from './errors.js';
 
 /**
  * Minimal Chrome DevTools Protocol istemcisi.
@@ -20,7 +20,7 @@ export class Cdp {
       const ws = new WebSocket(wsUrl);
       const timer = setTimeout(() => {
         ws.close();
-        reject(new SeyirError('ENGINE_ERROR', `CDP bağlantısı zaman aşımına uğradı: ${wsUrl}`));
+        reject(new MerhanError('ENGINE_ERROR', `CDP bağlantısı zaman aşımına uğradı: ${wsUrl}`));
       }, timeout);
       ws.addEventListener('open', () => {
         clearTimeout(timer);
@@ -28,14 +28,14 @@ export class Cdp {
       });
       ws.addEventListener('error', () => {
         clearTimeout(timer);
-        reject(new SeyirError('ENGINE_ERROR', `CDP bağlantısı kurulamadı: ${wsUrl}`));
+        reject(new MerhanError('ENGINE_ERROR', `CDP bağlantısı kurulamadı: ${wsUrl}`));
       });
     });
   }
 
   /** Bir CDP komutu gönderir. `sessionId` verilirse o hedefe (sayfaya) yönlendirilir. */
   send<T = any>(method: string, params: Record<string, unknown> = {}, sessionId?: string): Promise<T> {
-    if (this.closed) return Promise.reject(new SeyirError('ENGINE_ERROR', 'CDP bağlantısı kapalı'));
+    if (this.closed) return Promise.reject(new MerhanError('ENGINE_ERROR', 'CDP bağlantısı kapalı'));
     const id = this.nextId++;
     const msg = JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) });
     return new Promise<T>((resolve, reject) => {
@@ -59,13 +59,13 @@ export class Cdp {
     const p = this.pending.get(msg.id);
     if (!p) return;
     this.pending.delete(msg.id);
-    if (msg.error) p.reject(new SeyirError('ENGINE_ERROR', `CDP hatası (${msg.error.code}): ${msg.error.message}`));
+    if (msg.error) p.reject(new MerhanError('ENGINE_ERROR', `CDP hatası (${msg.error.code}): ${msg.error.message}`));
     else p.resolve(msg.result);
   }
 
   private onClose() {
     this.closed = true;
-    for (const p of this.pending.values()) p.reject(new SeyirError('ENGINE_ERROR', 'CDP bağlantısı kapandı'));
+    for (const p of this.pending.values()) p.reject(new MerhanError('ENGINE_ERROR', 'CDP bağlantısı kapandı'));
     this.pending.clear();
   }
 }

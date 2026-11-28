@@ -2,13 +2,13 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::time::Duration;
 
-use seyir::highlight::{Highlight, COLOR_RUNNING};
-use seyir::ocr::{self, OcrOptions};
-use seyir::session::Session;
-use seyir::window::{self, WindowInfo};
+use merhan::highlight::{Highlight, COLOR_RUNNING};
+use merhan::ocr::{self, OcrOptions};
+use merhan::session::Session;
+use merhan::window::{self, WindowInfo};
 
 #[derive(Parser)]
-#[command(name = "seyir", version, about = "Seyir motoru: gercek tarayicilari ekrandan yonetir")]
+#[command(name = "merhan", version, about = "Merhan motoru: gercek tarayicilari ekrandan yonetir")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -77,10 +77,10 @@ fn print_window(w: &WindowInfo) {
 }
 
 fn main() -> Result<()> {
-    seyir::init();
+    merhan::init();
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Serve => seyir::rpc::serve()?,
+        Cmd::Serve => merhan::rpc::serve()?,
         Cmd::List { all } => {
             println!("{:<10} {:<12} {:<11}  BASLIK", "KIMLIK", "SUREC", "BOYUT");
             for w in if all { window::list_windows() } else { window::list_browsers() } {
@@ -89,7 +89,7 @@ fn main() -> Result<()> {
         }
         Cmd::Pick { all } => {
             eprintln!("Bir pencerenin uzerine gelip tiklayin (Esc / sag tik = iptal)...");
-            print_window(&seyir::picker::pick(!all, None)?);
+            print_window(&merhan::picker::pick(!all, None)?);
         }
         Cmd::Highlight { window: sel, secs } => {
             let w = window::resolve(&sel, true)?;
@@ -130,8 +130,8 @@ fn main() -> Result<()> {
             }
         }
         Cmd::Move { x, y } => {
-            seyir::input::move_to(x, y)?;
-            let (cx, cy) = seyir::input::cursor();
+            merhan::input::move_to(x, y)?;
+            let (cx, cy) = merhan::input::cursor();
             println!("hedef ({x},{y}) -> imlec ({cx},{cy}){}", if (cx, cy) == (x, y) { "  tam" } else { "  SAPMA" });
         }
         Cmd::Langs => ocr::available_languages()?.iter().for_each(|l| println!("{l}")),

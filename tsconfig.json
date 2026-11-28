@@ -4,9 +4,9 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "seyir": ["./packages/seyir/src/index.ts"]
+      "merhan": ["./packages/merhan/src/index.ts"]
     },
     "allowImportingTsExtensions": true
   },
-  "include": ["examples", "packages/seyir/src"]
+  "include": ["examples", "packages/merhan/src"]
 }

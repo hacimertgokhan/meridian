@@ -1,4 +1,4 @@
-//! seyir — gercek tarayicilari ekrandan (DOM olmadan) yoneten otomasyon motoru.
+//! merhan — gercek tarayicilari ekrandan (DOM olmadan) yoneten otomasyon motoru.
 //!
 //! Katmanlar:
 //! - [`window`]    : pencereleri bul, kalici kimlikle hedefe kilitlen

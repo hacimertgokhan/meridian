@@ -11,8 +11,8 @@ export type ErrorCode =
   | 'ENGINE_EXITED';
 
 /** Motorun ya da SDK'nın ürettiği, koda göre ayırt edilebilen hata. */
-export class SeyirError extends Error {
-  override readonly name = 'SeyirError';
+export class MerhanError extends Error {
+  override readonly name = 'MerhanError';
   constructor(
     readonly code: ErrorCode,
     message: string,
@@ -22,5 +22,5 @@ export class SeyirError extends Error {
   }
 }
 
-export const isSeyirError = (e: unknown, code?: ErrorCode): e is SeyirError =>
-  e instanceof SeyirError && (code === undefined || e.code === code);
+export const isMerhanError = (e: unknown, code?: ErrorCode): e is MerhanError =>
+  e instanceof MerhanError && (code === undefined || e.code === code);

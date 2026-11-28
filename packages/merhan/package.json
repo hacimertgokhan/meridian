@@ -1,7 +1,7 @@
 {
-  "name": "seyir",
+  "name": "merhan",
   "version": "0.1.0",
-  "description": "Gerçek tarayıcıları ekrandan yöneten, DOM kullanmayan otomasyon — TypeScript SDK",
+  "description": "Screen-native browser automation: drive real browsers through OCR and real input, no DOM. TypeScript SDK.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,5 +28,18 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "^5.7.0"
-  }
+  },
+  "license": "MIT",
+  "author": "Hacı Mert Gökhan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hacimertgokhan/seyir.git"
+  },
+  "keywords": [
+    "automation",
+    "ocr",
+    "browser",
+    "windows",
+    "rpa"
+  ]
 }

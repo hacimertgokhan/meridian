@@ -6,7 +6,7 @@
  *
  * Akış:
  *   1. Kaynak tarayıcıyı (kontrollü, debug portlu) açar.
- *   2. Seyir ile EKRANDAN Google'a giriş yapar (DOM yok).
+ *   2. Merhan ile EKRANDAN Google'a giriş yapar (DOM yok).
  *   3. Oturum çerezlerini CDP ile çözülmüş olarak dışa aktarır (httpOnly dahil).
  *   4. Hedef tarayıcıyı açıp çerezleri enjekte eder.
  *   5. Hedefte hesap sayfasını açıp oturumun gerçekten taşındığını doğrular.
@@ -16,7 +16,7 @@
  */
 import { writeFileSync } from 'node:fs';
 
-import { Seyir, type BrowserKind, type CdpCookie } from 'seyir';
+import { Merhan, type BrowserKind, type CdpCookie } from 'merhan';
 
 import { credentials, parseCli } from './lib/args.js';
 import { loginGoogle } from './lib/google-login.js';
@@ -35,11 +35,11 @@ const DOMAINS = ['google.com', 'youtube.com'];
 // Oturumun taşındığını gösteren kilit çerezler.
 const KEY_COOKIES = ['SID', 'HSID', 'SSID', 'APISID', 'SAPISID', '__Secure-1PSID', '__Secure-3PSID', 'LSID'];
 
-await using seyir = await Seyir.launch();
+await using merhan = await Merhan.launch();
 
 // 1–3: kaynakta giriş + dışa aktarma
 console.log(`\n» kaynak tarayıcı açılıyor: ${from}`);
-const src = await seyir.launchBrowser({ browser: from, url: 'about:blank' });
+const src = await merhan.launchBrowser({ browser: from, url: 'about:blank' });
 await src.window.highlight('active');
 await loginGoogle(src.window, { email, password });
 
@@ -58,7 +58,7 @@ if (cli.save) {
 
 // 4–5: hedefe enjekte + doğrula
 console.log(`\n» hedef tarayıcı açılıyor: ${to}`);
-const dst = await seyir.launchBrowser({ browser: to, url: 'about:blank' });
+const dst = await merhan.launchBrowser({ browser: to, url: 'about:blank' });
 await dst.window.highlight('active');
 await dst.browser.setCookies(cookies);
 

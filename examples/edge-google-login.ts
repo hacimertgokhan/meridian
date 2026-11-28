@@ -5,7 +5,7 @@
  *   npm run example:edge-login -- --email kullanici@gmail.com --password şifre
  *   npm run example:edge-login -- -e ... -p ... --pick
  */
-import { Seyir } from 'seyir';
+import { Merhan } from 'merhan';
 
 import { credentials, parseCli } from './lib/args.js';
 import { loginGoogle } from './lib/google-login.js';
@@ -13,10 +13,10 @@ import { loginGoogle } from './lib/google-login.js';
 const cli = parseCli();
 const creds = await credentials(cli);
 
-await using seyir = await Seyir.launch();
+await using merhan = await Merhan.launch();
 
 // --pick ile fareyle seç; yoksa en öndeki Edge.
-const win = cli.pick ? await seyir.pickWindow() : await seyir.window({ process: 'msedge' });
+const win = cli.pick ? await merhan.pickWindow() : await merhan.window({ process: 'msedge' });
 await win.highlight('active');
 
 await loginGoogle(win, creds);

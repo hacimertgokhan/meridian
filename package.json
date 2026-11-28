@@ -1,5 +1,5 @@
 {
-  "name": "seyir-monorepo",
+  "name": "merhan-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "build:engine": "cargo build --release --manifest-path engine/Cargo.toml",
-    "build:sdk": "npm run build -w seyir",
+    "build:sdk": "npm run build -w merhan",
     "build": "npm run build:engine && npm run build:sdk",
     "typecheck": "tsc -p tsconfig.json",
     "test:engine": "cargo test --manifest-path engine/Cargo.toml",

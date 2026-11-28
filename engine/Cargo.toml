@@ -1,15 +1,17 @@
 [package]
-name = "seyir"
+name = "merhan"
 version = "0.1.0"
 edition = "2021"
-description = "Seyir: gercek tarayicilari ekrandan yoneten, DOM kullanmayan otomasyon motoru."
+description = "Merhan: screen-native browser automation engine (OCR + real input, no DOM)."
+license = "MIT"
+authors = ["Hacı Mert Gökhan"]
 
 [lib]
-name = "seyir"
+name = "merhan"
 path = "src/lib.rs"
 
 [[bin]]
-name = "seyir"
+name = "merhan"
 path = "src/main.rs"
 
 [dependencies]

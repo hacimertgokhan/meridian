@@ -1,6 +1,6 @@
 /engine/target
 node_modules/
 dist/
-/packages/seyir/bin/
+/packages/merhan/bin/
 *.png
 .env

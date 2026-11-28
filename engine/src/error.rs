@@ -1,4 +1,4 @@
-//! Kodlu hatalar. TypeScript tarafinda `SeyirError.code` olarak gorunur.
+//! Kodlu hatalar. TypeScript tarafinda `MerhanError.code` olarak gorunur.
 
 use std::fmt;
 
@@ -38,25 +38,25 @@ impl Code {
 }
 
 #[derive(Debug)]
-pub struct SeyirError {
+pub struct MerhanError {
     pub code: Code,
     pub message: String,
 }
 
-impl fmt::Display for SeyirError {
+impl fmt::Display for MerhanError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}", self.message)
     }
 }
 
-impl std::error::Error for SeyirError {}
+impl std::error::Error for MerhanError {}
 
 /// `return Err(err(Code::Timeout, "..."))` kisayolu.
 pub fn err(code: Code, message: impl Into<String>) -> anyhow::Error {
-    SeyirError { code, message: message.into() }.into()
+    MerhanError { code, message: message.into() }.into()
 }
 
 /// Herhangi bir hatanin kodunu cikarir (kodsuzsa ENGINE_ERROR).
 pub fn code_of(e: &anyhow::Error) -> Code {
-    e.downcast_ref::<SeyirError>().map(|s| s.code).unwrap_or(Code::Engine)
+    e.downcast_ref::<MerhanError>().map(|s| s.code).unwrap_or(Code::Engine)
 }

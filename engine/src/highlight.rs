@@ -93,7 +93,7 @@ unsafe extern "system" fn wnd_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
 
 unsafe fn run(target: HWND, stop: Arc<AtomicBool>, color: Arc<AtomicU32>) {
     let Ok(module) = GetModuleHandleW(None) else { return };
-    let class = w!("SeyirGlow");
+    let class = w!("MerhanGlow");
     let wc = WNDCLASSW {
         lpfnWndProc: Some(wnd_proc),
         hInstance: module.into(),
