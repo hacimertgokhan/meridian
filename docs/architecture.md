@@ -16,11 +16,11 @@ TypeScript SDK ── JSON-RPC over stdin/stdout ──► Rust engine ──►
 | `input` | Real mouse and keyboard | `SendInput` |
 | `highlight` | Status frame | Layered overlay window |
 | `session` | Guarded high-level API bound to one window | — |
-| `rpc` | Protocol used by the SDK | `merhan serve` |
+| `rpc` | Protocol used by the SDK | `meridian serve` |
 
-## SDK (`packages/merhan`)
+## SDK (`packages/meridian`)
 
-`engine.ts` spawns `merhan serve` and multiplexes requests; `window.ts` exposes the ergonomic API;
+`engine.ts` spawns `meridian serve` and multiplexes requests; `window.ts` exposes the ergonomic API;
 `flow.ts` adds step reporting; `cdp.ts` / `browser.ts` provide the optional CDP bridge.
 
 ## Design principles

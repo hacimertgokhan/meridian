@@ -1,10 +1,10 @@
 import { ControlledBrowser, type LaunchBrowserOptions, type WindowBounds } from './browser.js';
 import { EngineConnection, resolveEnginePath } from './engine.js';
-import { MerhanError } from './errors.js';
+import { MeridianError } from './errors.js';
 import type { EngineInfo, WindowFilter, WindowInfo } from './types.js';
 import { Window } from './window.js';
 
-/** Hem ekrandan (Merhan) hem CDP'den (çerez) kontrol edilen kendi tarayıcı örneğimiz. */
+/** Hem ekrandan (Meridian) hem CDP'den (çerez) kontrol edilen kendi tarayıcı örneğimiz. */
 export interface LaunchedBrowser {
   /** Ekran otomasyonu için pencere tutamağı. */
   window: Window;
@@ -13,7 +13,7 @@ export interface LaunchedBrowser {
 }
 
 export interface LaunchOptions {
-  /** Motor ikilisinin yolu. Varsayılan: MERHAN_ENGINE ya da paketle gelen motor. */
+  /** Motor ikilisinin yolu. Varsayılan: MERIDIAN_ENGINE ya da paketle gelen motor. */
   enginePath?: string;
   /** Motorun tanı çıktısını stderr'e yaz. */
   debug?: boolean;
@@ -27,21 +27,21 @@ export interface PickOptions {
 }
 
 /**
- * Merhan: gerçek tarayıcıları ekrandan yöneten otomasyon.
+ * Meridian: gerçek tarayıcıları ekrandan yöneten otomasyon.
  *
  * ```ts
- * await using merhan = await Merhan.launch();
- * const win = await merhan.pickWindow();
+ * await using meridian = await Meridian.launch();
+ * const win = await meridian.pickWindow();
  * await win.click('Giriş Yap');
  * ```
  */
-export class Merhan {
+export class Meridian {
   private constructor(private readonly engine: EngineConnection) {}
 
   /** Motoru başlatır. */
-  static async launch(options: LaunchOptions = {}): Promise<Merhan> {
+  static async launch(options: LaunchOptions = {}): Promise<Meridian> {
     const engine = await EngineConnection.start(resolveEnginePath(options.enginePath), options.debug);
-    return new Merhan(engine);
+    return new Meridian(engine);
   }
 
   info(): Promise<EngineInfo> {
@@ -58,8 +58,8 @@ export class Merhan {
    * gösterir; başka pencereler açılıp kapansa da değişmez.
    *
    * ```ts
-   * await merhan.window({ process: 'chrome', title: /RabbitMQ/ })
-   * await merhan.window(394026) // kimlikle
+   * await meridian.window({ process: 'chrome', title: /RabbitMQ/ })
+   * await meridian.window(394026) // kimlikle
    * ```
    */
   async window(filter: WindowFilter | number): Promise<Window> {
@@ -71,7 +71,7 @@ export class Merhan {
     const hit = matches[filter.index ?? 0];
     if (!hit) {
       const seen = list.map((w) => `  ${w.id}  ${w.process}  ${w.title}`).join('\n') || '  (pencere yok)';
-      throw new MerhanError('NOT_FOUND', `filtreye uyan pencere yok: ${describe(filter)}\nAçık pencereler:\n${seen}`);
+      throw new MeridianError('NOT_FOUND', `filtreye uyan pencere yok: ${describe(filter)}\nAçık pencereler:\n${seen}`);
     }
     return new Window(this.engine, hit);
   }
@@ -123,7 +123,7 @@ export class Merhan {
       );
       if (hit) return hit;
       if (Date.now() > deadline) {
-        throw new MerhanError('NOT_FOUND', 'başlatılan tarayıcının penceresi bulunamadı');
+        throw new MeridianError('NOT_FOUND', 'başlatılan tarayıcının penceresi bulunamadı');
       }
       await new Promise((r) => setTimeout(r, 150));
     }
@@ -163,6 +163,6 @@ export { Cdp } from './cdp.js';
 export type { CdpCookie } from './cdp.js';
 export { flow, step, consoleReporter, FlowError } from './flow.js';
 export type { Step, StepResult, StepStatus, FlowResult, FlowOptions, FlowReporter } from './flow.js';
-export { MerhanError, isMerhanError } from './errors.js';
+export { MeridianError, isMeridianError } from './errors.js';
 export type { ErrorCode } from './errors.js';
 export type * from './types.js';

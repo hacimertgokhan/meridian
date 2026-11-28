@@ -4,14 +4,14 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
-import { MerhanError, type ErrorCode } from './errors.js';
+import { MeridianError, type ErrorCode } from './errors.js';
 
 export const PROTOCOL_VERSION = 1;
 
 interface Pending {
   method: string;
   resolve: (value: unknown) => void;
-  reject: (reason: MerhanError) => void;
+  reject: (reason: MeridianError) => void;
 }
 
 /** Motor ikilisinin yerini bulur. */
@@ -19,17 +19,17 @@ export function resolveEnginePath(explicit?: string): string {
   const here = dirname(fileURLToPath(import.meta.url));
   const candidates = [
     explicit,
-    process.env.MERHAN_ENGINE,
-    join(here, '..', 'bin', 'merhan.exe'),
-    // monorepo içinde geliştirme: packages/merhan/{src,dist} -> engine/target/release
-    resolve(here, '..', '..', '..', 'engine', 'target', 'release', 'merhan.exe'),
+    process.env.MERIDIAN_ENGINE,
+    join(here, '..', 'bin', 'meridian.exe'),
+    // monorepo içinde geliştirme: packages/meridian/{src,dist} -> engine/target/release
+    resolve(here, '..', '..', '..', 'engine', 'target', 'release', 'meridian.exe'),
   ].filter((p): p is string => !!p);
 
   const found = candidates.find((p) => existsSync(p));
   if (!found) {
-    throw new MerhanError(
+    throw new MeridianError(
       'ENGINE_EXITED',
-      `Merhan motoru bulunamadı. 'npm run build:engine' çalıştırın ya da MERHAN_ENGINE ortam değişkenini ayarlayın.\nBakılan yerler:\n  ${candidates.join('\n  ')}`,
+      `Meridian motoru bulunamadı. 'npm run build:engine' çalıştırın ya da MERIDIAN_ENGINE ortam değişkenini ayarlayın.\nBakılan yerler:\n  ${candidates.join('\n  ')}`,
     );
   }
   return found;
@@ -50,7 +50,7 @@ export class EngineConnection {
     const proc = spawn(enginePath, ['serve'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     const lines = createInterface({ input: proc.stdout });
 
-    if (debug) proc.stderr.on('data', (d: Buffer) => process.stderr.write(`[merhan] ${d}`));
+    if (debug) proc.stderr.on('data', (d: Buffer) => process.stderr.write(`[meridian] ${d}`));
     else proc.stderr.resume();
 
     const ready = await new Promise<{ version: string; protocol: number }>((res, rej) => {
@@ -62,13 +62,13 @@ export class EngineConnection {
         }
       };
       lines.on('line', onLine);
-      proc.once('error', (e) => rej(new MerhanError('ENGINE_EXITED', `motor başlatılamadı: ${e.message}`)));
-      proc.once('exit', (code) => rej(new MerhanError('ENGINE_EXITED', `motor başlarken kapandı (kod ${code})`)));
+      proc.once('error', (e) => rej(new MeridianError('ENGINE_EXITED', `motor başlatılamadı: ${e.message}`)));
+      proc.once('exit', (code) => rej(new MeridianError('ENGINE_EXITED', `motor başlarken kapandı (kod ${code})`)));
     });
 
     if (ready.protocol !== PROTOCOL_VERSION) {
       proc.kill();
-      throw new MerhanError(
+      throw new MeridianError(
         'ENGINE_ERROR',
         `motor protokolü ${ready.protocol}, SDK ${PROTOCOL_VERSION} bekliyor. Motoru yeniden derleyin.`,
       );
@@ -83,7 +83,7 @@ export class EngineConnection {
   /** Motora bir istek gönderir. */
   request<T = unknown>(method: string, params: Record<string, unknown> = {}): Promise<T> {
     if (this.exited) {
-      return Promise.reject(new MerhanError('ENGINE_EXITED', 'motor kapalı', method));
+      return Promise.reject(new MeridianError('ENGINE_EXITED', 'motor kapalı', method));
     }
     const id = this.nextId++;
     return new Promise<T>((resolve, reject) => {
@@ -110,7 +110,7 @@ export class EngineConnection {
     this.pending.delete(msg.id);
     if (msg.error) {
       const e = msg.error as { code: ErrorCode; message: string };
-      p.reject(new MerhanError(e.code, e.message, p.method));
+      p.reject(new MeridianError(e.code, e.message, p.method));
     } else {
       p.resolve(msg.result);
     }
@@ -119,7 +119,7 @@ export class EngineConnection {
   private onExit(code: number | null) {
     this.exited = true;
     for (const p of this.pending.values()) {
-      p.reject(new MerhanError('ENGINE_EXITED', `motor beklenmedik şekilde kapandı (kod ${code})`, p.method));
+      p.reject(new MeridianError('ENGINE_EXITED', `motor beklenmedik şekilde kapandı (kod ${code})`, p.method));
     }
     this.pending.clear();
   }

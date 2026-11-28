@@ -1,10 +1,10 @@
 # API Reference
 
-## `Merhan`
+## `Meridian`
 
 | Member | Description |
 |---|---|
-| `Merhan.launch(options?)` | Start the engine. Options: `enginePath`, `debug` |
+| `Meridian.launch(options?)` | Start the engine. Options: `enginePath`, `debug` |
 | `info()` | Engine information |
 | `windows({ all? })` | List windows (browsers only unless `all`) |
 | `window(filter \| id)` | Attach to a window by `{ process, title, index, all }` or numeric id |
@@ -49,13 +49,13 @@ On failure the window frame turns red and a `FlowError` is thrown.
 
 ## Errors
 
-`MerhanError` carries a `code` (`ErrorCode`). Use `isMerhanError(e, code?)` to narrow.
+`MeridianError` carries a `code` (`ErrorCode`). Use `isMeridianError(e, code?)` to narrow.
 
 ## `ControlledBrowser`
 
-Optional CDP bridge for a browser launched by Merhan: `firstPage`, `gotoAndLocate`, `navigate`,
+Optional CDP bridge for a browser launched by Meridian: `firstPage`, `gotoAndLocate`, `navigate`,
 `getCookies(domains)`, `setCookies`, `close`.
 
 ## Engine CLI
 
-`serve`, `list`, `pick`, `highlight`, `shot`, `ocr`, `find`, `move`. Run `merhan --help`.
+`serve`, `list`, `pick`, `highlight`, `shot`, `ocr`, `find`, `move`. Run `meridian --help`.

@@ -4,9 +4,9 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "merhan": ["./packages/merhan/src/index.ts"]
+      "meridian": ["./packages/meridian/src/index.ts"]
     },
     "allowImportingTsExtensions": true
   },
-  "include": ["examples", "packages/merhan/src"]
+  "include": ["examples", "packages/meridian/src"]
 }

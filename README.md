@@ -1,6 +1,6 @@
 <div align="center">
 
-# Merhan
+# Meridian
 
 **Screen-native browser automation for the real desktop.**
 
@@ -13,10 +13,10 @@ No DOM, no WebDriver, no DevTools protocol required.
 
 ---
 
-## Why Merhan
+## Why Meridian
 
 Conventional automation frameworks depend on the page's DOM, which makes them fragile against shadow roots, canvas apps,
-anti-automation scripts and frequent front-end changes. Merhan works at the level the user does:
+anti-automation scripts and frequent front-end changes. Meridian works at the level the user does:
 
 - **Observes** a browser window through a window-level capture (works even when the window is behind others).
 - **Reads** the screen with the operating system's built-in OCR and returns text with pixel coordinates.
@@ -39,7 +39,7 @@ anti-automation scripts and frequent front-end changes. Merhan works at the leve
 ## Architecture at a glance
 
 ```
- TypeScript SDK  (packages/merhan)
+ TypeScript SDK  (packages/meridian)
         |  JSON over stdin/stdout
  Rust engine     (engine/)  ->  window · capture · ocr · find · input · highlight · session
         |
@@ -53,19 +53,19 @@ Details in [docs/architecture.md](docs/architecture.md).
 Requirements: Windows 10/11, Rust (stable), Node.js 20+.
 
 ```powershell
-git clone https://github.com/hacimertgokhan/seyir.git merhan
-cd merhan
+git clone https://github.com/hacimertgokhan/meridian.git
+cd meridian
 npm install
 npm run build
 ```
 
 ```ts
-import { Merhan, flow, step } from 'merhan';
+import { Meridian, flow, step } from 'meridian';
 
-await using merhan = await Merhan.launch();
+await using meridian = await Meridian.launch();
 
 console.log('Click the browser window you want to automate…');
-const win = await merhan.pickWindow();
+const win = await meridian.pickWindow();
 
 await flow(win, 'Google search', [
   step('Open Google', async (w) => {
@@ -73,7 +73,7 @@ await flow(win, 'Google search', [
     await w.waitForIdle();
   }),
   step('Search', async (w) => {
-    await w.type('merhan automation');
+    await w.type('meridian automation');
     await w.press('Enter');
   }),
   step('Wait for results', (w) => w.waitForText('All', { timeout: 10_000 })),
@@ -84,12 +84,12 @@ await flow(win, 'Google search', [
 ### Command line
 
 ```powershell
-merhan list                          # open browser windows
-merhan pick                          # choose a window with the mouse
-merhan highlight <window>            # mark a window
-merhan shot <window> -o screen.png   # screenshot
-merhan ocr <window> --words          # all text with coordinates
-merhan find <window> "Sign in"       # locate text
+meridian list                          # open browser windows
+meridian pick                          # choose a window with the mouse
+meridian highlight <window>            # mark a window
+meridian shot <window> -o screen.png   # screenshot
+meridian ocr <window> --words          # all text with coordinates
+meridian find <window> "Sign in"       # locate text
 ```
 
 `<window>` is a window id or part of its title.
@@ -97,10 +97,10 @@ merhan find <window> "Sign in"       # locate text
 ## Repository layout
 
 ```
-engine/            Rust engine and CLI (merhan.exe)
-packages/merhan/   TypeScript SDK
-examples/          Runnable samples (npm run example:google, …)
-docs/              Documentation
+engine/              Rust engine and CLI (meridian.exe)
+packages/meridian/     TypeScript SDK
+examples/            Runnable samples (npm run example:google, …)
+docs/                Documentation
 ```
 
 ## Platform support

@@ -2,13 +2,13 @@
  * Duman testi — yalnızca okur, hiçbir yere tıklamaz/yazmaz.
  *   npx tsx examples/smoke.ts
  */
-import { Merhan, isMerhanError } from 'merhan';
+import { Meridian, isMeridianError } from 'meridian';
 
-await using merhan = await Merhan.launch();
-const list = await merhan.windows();
+await using meridian = await Meridian.launch();
+const list = await meridian.windows();
 console.log('pencereler:', list.map((w) => `${w.id} ${w.process}`).join(' | '));
 
-const win = await merhan.window({ process: 'chrome', title: /RabbitMQ/ });
+const win = await meridian.window({ process: 'chrome', title: /RabbitMQ/ });
 console.log('bağlandı:', win.id, win.title);
 
 await win.highlight('active');
@@ -24,21 +24,21 @@ try {
   await win.click({ x: 99_999, y: 10 });
   console.log('HATA: pencere dışı tıklama reddedilmedi');
 } catch (e) {
-  console.log('pencere dışı tıklama reddedildi:', isMerhanError(e) ? e.code : e);
+  console.log('pencere dışı tıklama reddedildi:', isMeridianError(e) ? e.code : e);
 }
 
 // Olmayan pencere
 try {
-  await merhan.window(1);
+  await meridian.window(1);
 } catch (e) {
-  console.log('olmayan pencere:', isMerhanError(e) ? e.code : e);
+  console.log('olmayan pencere:', isMeridianError(e) ? e.code : e);
 }
 
 // Seçici zaman aşımı (kimse tıklamazsa)
 try {
-  await merhan.pickWindow({ timeout: 800 });
+  await meridian.pickWindow({ timeout: 800 });
 } catch (e) {
-  console.log('seçici:', isMerhanError(e) ? e.code : e);
+  console.log('seçici:', isMeridianError(e) ? e.code : e);
 }
 
 for (const state of ['paused', 'success', 'error'] as const) {

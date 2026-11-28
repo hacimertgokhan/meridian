@@ -13,20 +13,20 @@ npm install
 npm run build          # engine (cargo) + SDK (tsc)
 ```
 
-The engine is built to `engine/target/release/merhan.exe`. The SDK looks for it in
-`MERHAN_ENGINE` first, then `packages/merhan/bin/merhan.exe`. Point the variable at your build if needed:
+The engine is built to `engine/target/release/meridian.exe`. The SDK looks for it in
+`MERIDIAN_ENGINE` first, then `packages/meridian/bin/meridian.exe`. Point the variable at your build if needed:
 
 ```powershell
-$env:MERHAN_ENGINE = "$PWD\engine\target\release\merhan.exe"
+$env:MERIDIAN_ENGINE = "$PWD\engine\target\release\meridian.exe"
 ```
 
 ## First script
 
 ```ts
-import { Merhan } from 'merhan';
+import { Meridian } from 'meridian';
 
-await using merhan = await Merhan.launch();
-const win = await merhan.window({ process: 'chrome' });
+await using meridian = await Meridian.launch();
+const win = await meridian.window({ process: 'chrome' });
 await win.goto('https://example.com');
 await win.waitForText('Example Domain');
 await win.click('More information');
@@ -44,4 +44,4 @@ npm run example:google    # Google search flow (add -- --step to confirm each st
 
 - Select windows by title or process for repeatable scripts; numeric ids change as windows come to front.
 - Use `waitForText` / `waitForIdle` instead of fixed sleeps.
-- Set `debug: true` in `Merhan.launch` to see engine diagnostics.
+- Set `debug: true` in `Meridian.launch` to see engine diagnostics.

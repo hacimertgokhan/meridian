@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { Cdp, type CdpCookie } from './cdp.js';
-import { MerhanError } from './errors.js';
+import { MeridianError } from './errors.js';
 
 export type BrowserKind = 'edge' | 'chrome';
 
@@ -48,7 +48,7 @@ export class ControlledBrowser {
   static async launch(options: LaunchBrowserOptions = {}): Promise<ControlledBrowser> {
     const kind = options.browser ?? 'edge';
     const exe = options.executablePath ?? findBrowser(kind);
-    const userDataDir = options.userDataDir ?? mkdtempSync(join(tmpdir(), `merhan-${kind}-`));
+    const userDataDir = options.userDataDir ?? mkdtempSync(join(tmpdir(), `meridian-${kind}-`));
 
     const args = [
       '--remote-debugging-port=0',
@@ -150,7 +150,7 @@ function readDevtoolsUrl(proc: ChildProcess, timeout = 15_000): Promise<string> 
     let buf = '';
     const timer = setTimeout(() => {
       cleanup();
-      reject(new MerhanError('ENGINE_ERROR', 'tarayıcı DevTools adresini bildirmedi (uzaktan hata ayıklama açılamadı)'));
+      reject(new MeridianError('ENGINE_ERROR', 'tarayıcı DevTools adresini bildirmedi (uzaktan hata ayıklama açılamadı)'));
     }, timeout);
     const onData = (d: Buffer) => {
       buf += d.toString();
@@ -162,7 +162,7 @@ function readDevtoolsUrl(proc: ChildProcess, timeout = 15_000): Promise<string> 
     };
     const onExit = (code: number | null) => {
       cleanup();
-      reject(new MerhanError('ENGINE_ERROR', `tarayıcı başlarken kapandı (kod ${code})`));
+      reject(new MeridianError('ENGINE_ERROR', `tarayıcı başlarken kapandı (kod ${code})`));
     };
     const cleanup = () => {
       clearTimeout(timer);
@@ -192,7 +192,7 @@ export function findBrowser(kind: BrowserKind): string {
         ];
   const found = candidates.find((p) => existsSync(p));
   if (!found) {
-    throw new MerhanError(
+    throw new MeridianError(
       'NOT_FOUND',
       `${kind} bulunamadı. executablePath ile tam yolu verin. Bakılan yerler:\n  ${candidates.join('\n  ')}`,
     );

@@ -1,5 +1,5 @@
 {
-  "name": "merhan",
+  "name": "meridian",
   "version": "0.1.0",
   "description": "Screen-native browser automation: drive real browsers through OCR and real input, no DOM. TypeScript SDK.",
   "type": "module",
@@ -33,7 +33,7 @@
   "author": "Hacı Mert Gökhan",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hacimertgokhan/seyir.git"
+    "url": "git+https://github.com/hacimertgokhan/meridian.git"
   },
   "keywords": [
     "automation",

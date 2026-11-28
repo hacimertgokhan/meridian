@@ -5,18 +5,18 @@
  *
  *   npx tsx examples/cdp-smoke.ts
  */
-import { Merhan, ControlledBrowser, type CdpCookie } from 'merhan';
+import { Meridian, ControlledBrowser, type CdpCookie } from 'meridian';
 
-await using merhan = await Merhan.launch();
+await using meridian = await Meridian.launch();
 
 console.log('kontrollü Edge açılıyor…');
-const { window: edgeWin, browser: edge } = await merhan.launchBrowser({ browser: 'edge', url: 'https://example.com/' });
+const { window: edgeWin, browser: edge } = await meridian.launchBrowser({ browser: 'edge', url: 'https://example.com/' });
 console.log('  pencere:', edgeWin.id, edgeWin.title, '| bounds', edgeWin.info.bounds);
 await edgeWin.highlight('active');
 
 // example.com alanına test çerezi yaz
 const probe: CdpCookie = {
-  name: 'merhan_probe',
+  name: 'meridian_probe',
   value: 'merhaba-' + Date.now(),
   domain: '.example.com',
   path: '/',
@@ -36,13 +36,13 @@ console.log('Edge çerezleri (example.com):', exported.map((c) => `${c.name}=${c
 let chrome: ControlledBrowser | undefined;
 try {
   console.log('\nkontrollü Chrome açılıyor ve çerezler enjekte ediliyor…');
-  const launched = await merhan.launchBrowser({ browser: 'chrome', url: 'https://example.com/' });
+  const launched = await meridian.launchBrowser({ browser: 'chrome', url: 'https://example.com/' });
   chrome = launched.browser;
   await launched.window.highlight('success');
   await chrome.setCookies(exported);
 
   const back = await chrome.getCookies(['example.com']);
-  const ok = back.some((c) => c.name === 'merhan_probe' && c.value === probe.value);
+  const ok = back.some((c) => c.name === 'meridian_probe' && c.value === probe.value);
   console.log('Chrome çerezleri (example.com):', back.map((c) => `${c.name}=${c.value}`));
   console.log(ok ? '\n✓ çerez başarıyla taşındı' : '\n✗ çerez taşınamadı');
 } catch (e) {

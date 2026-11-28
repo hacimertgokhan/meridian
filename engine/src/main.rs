@@ -2,13 +2,13 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::time::Duration;
 
-use merhan::highlight::{Highlight, COLOR_RUNNING};
-use merhan::ocr::{self, OcrOptions};
-use merhan::session::Session;
-use merhan::window::{self, WindowInfo};
+use meridian::highlight::{Highlight, COLOR_RUNNING};
+use meridian::ocr::{self, OcrOptions};
+use meridian::session::Session;
+use meridian::window::{self, WindowInfo};
 
 #[derive(Parser)]
-#[command(name = "merhan", version, about = "Merhan motoru: gercek tarayicilari ekrandan yonetir")]
+#[command(name = "meridian", version, about = "Meridian motoru: gercek tarayicilari ekrandan yonetir")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -77,10 +77,10 @@ fn print_window(w: &WindowInfo) {
 }
 
 fn main() -> Result<()> {
-    merhan::init();
+    meridian::init();
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Serve => merhan::rpc::serve()?,
+        Cmd::Serve => meridian::rpc::serve()?,
         Cmd::List { all } => {
             println!("{:<10} {:<12} {:<11}  BASLIK", "KIMLIK", "SUREC", "BOYUT");
             for w in if all { window::list_windows() } else { window::list_browsers() } {
@@ -89,7 +89,7 @@ fn main() -> Result<()> {
         }
         Cmd::Pick { all } => {
             eprintln!("Bir pencerenin uzerine gelip tiklayin (Esc / sag tik = iptal)...");
-            print_window(&merhan::picker::pick(!all, None)?);
+            print_window(&meridian::picker::pick(!all, None)?);
         }
         Cmd::Highlight { window: sel, secs } => {
             let w = window::resolve(&sel, true)?;
@@ -130,8 +130,8 @@ fn main() -> Result<()> {
             }
         }
         Cmd::Move { x, y } => {
-            merhan::input::move_to(x, y)?;
-            let (cx, cy) = merhan::input::cursor();
+            meridian::input::move_to(x, y)?;
+            let (cx, cy) = meridian::input::cursor();
             println!("hedef ({x},{y}) -> imlec ({cx},{cy}){}", if (cx, cy) == (x, y) { "  tam" } else { "  SAPMA" });
         }
         Cmd::Langs => ocr::available_languages()?.iter().for_each(|l| println!("{l}")),

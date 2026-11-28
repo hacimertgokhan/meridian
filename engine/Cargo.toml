@@ -1,17 +1,17 @@
 [package]
-name = "merhan"
+name = "meridian"
 version = "0.1.0"
 edition = "2021"
-description = "Merhan: screen-native browser automation engine (OCR + real input, no DOM)."
+description = "Meridian: screen-native browser automation engine (OCR + real input, no DOM)."
 license = "MIT"
 authors = ["Hacı Mert Gökhan"]
 
 [lib]
-name = "merhan"
+name = "meridian"
 path = "src/lib.rs"
 
 [[bin]]
-name = "merhan"
+name = "meridian"
 path = "src/main.rs"
 
 [dependencies]

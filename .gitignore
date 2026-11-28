@@ -1,6 +1,6 @@
 /engine/target
 node_modules/
 dist/
-/packages/merhan/bin/
+/packages/meridian/bin/
 *.png
 .env
